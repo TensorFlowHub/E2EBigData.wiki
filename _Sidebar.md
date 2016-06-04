@@ -1,4 +1,4 @@
-[SANKARA - SETUP HIGHLIGHTS]
+[SETUP HIGHLIGHTS]
 (https://github.com/TensorFlowHub/pipeline/wiki/Setup)
 
 [0. Architecture Overview](https://github.com/fluxcapacitor/pipeline/wiki/Architecture-Overview)
