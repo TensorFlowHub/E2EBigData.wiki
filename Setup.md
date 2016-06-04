@@ -8,46 +8,43 @@ sudo docker images
 cd $PIPELINE_HOME && git pull && source $CONFIG_HOME/bash/pipeline.bashrc && $SCRIPTS_HOME/setup/RUNME_ONCE_LARGE.sh
 
 Upon starting the services,  check the services are up and running. 
-5) Check Kafka
+5. Check Kafka
 kafka-topics --zookeeper 127.0.0.1:2181 --list
-6) Spark
+6. Spark
 spark-submit --class org.apache.spark.examples.SparkPi --master spark://127.0.0.1:7077 $SPARK_EXAMPLES_JAR 10 
-rest-submit-sparkpi-job.sh
-pipeline-spark-shell.sh
-pipeline-pyspark-shell.sh
-pipeline-spark-sql.sh         spark-sql> show tables;
-cqlsh                         cqlsh> use advancedspark;
-zookeeper-shell 127.0.0.1:2181
-mysql -u root -p 
-netstat -an | grep 9083
-redis-cli
-start-hive-thriftserver.sh
-jps -l
-beeline -u jdbc:hive2://127.0.0.1:10000 -n hiveuser -p ''
-stop-sparksubmitted-job.sh
-jps -l.
-pipeline-presto-kafka.sh
-pipeline-presto-hive.sh
-spark-sql --executor-memory=2GB
-spark-sql> select movies_hive_friendly.id, movies_hive_friendly.title, avg(ratings_hive_friendly.rating) as avg_rating from movies_hive_friendly, ratings_hive_friendly where movies_hive_friendly.id = ratings_hive_friendly.itemId group by movies_hive_friendly.id, movies_hive_friendly.title order by avg_rating desc limit 10;
+7. rest-submit-sparkpi-job.sh
+8. pipeline-spark-shell.sh
+9. pipeline-pyspark-shell.sh
+10. pipeline-spark-sql.sh         spark-sql> show tables;
+11. cqlsh                         cqlsh> use advancedspark;
+12. zookeeper-shell 127.0.0.1:2181
+13. mysql -u root -p 
+14. netstat -an | grep 9083
+15. redis-cli
+16. start-hive-thriftserver.sh
+17. jps -l
+18. beeline -u jdbc:hive2://127.0.0.1:10000 -n hiveuser -p ''
+19. stop-sparksubmitted-job.sh
+20. jps -l.
+21. pipeline-presto-kafka.sh
+22. pipeline-presto-hive.sh
+23. spark-sql --executor-memory=2GB
+    spark-sql> select movies_hive_friendly.id, movies_hive_friendly.title, avg(ratings_hive_friendly.rating) as avg_rating from movies_hive_friendly, ratings_hive_friendly where movies_hive_friendly.id = ratings_hive_friendly.itemId group by movies_hive_friendly.id, movies_hive_friendly.title order by avg_rating desc limit 10;
 
-
-=========
+In case of restart
+24. 
 Start the Docker Container
-
 sudo docker start pipeline
-Attach to the Running Docker Container
-
+25. Attach to the Running Docker Container
 sudo docker attach pipeline
-Hit a few times to get a Docker Container prompt
+26. Hit a few times to get a Docker Container prompt
 Restart the Core Services
+27. cd $PIPELINE_HOME && start-core-services-large.sh
 
-cd $PIPELINE_HOME && start-core-services-large.sh
 
-=========
+How to visualize: 
 
-http://<ip>:6042/topics
-
+28. http://<ip>:6042/topics
 Apache2 HTTP Server - HOME PAGE - ALWAYS START HERE IF LOST
 
 http://<ip>
