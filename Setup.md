@@ -1,8 +1,8 @@
-sudo docker pull fluxcapacitor/pipeline
+****sudo docker pull fluxcapacitor/pipeline****
 sudo docker images
 sudo docker run -it --privileged --name pipeline --net=host -m 48g fluxcapacitor/pipeline bash
 cd $PIPELINE_HOME && git pull && source $CONFIG_HOME/bash/pipeline.bashrc && $SCRIPTS_HOME/setup/RUNME_ONCE_LARGE.sh
-
+****************
 
 kafka-topics --zookeeper 127.0.0.1:2181 --list
 spark-submit --class org.apache.spark.examples.SparkPi --master spark://127.0.0.1:7077 $SPARK_EXAMPLES_JAR 10 
