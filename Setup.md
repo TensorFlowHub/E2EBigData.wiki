@@ -1,4 +1,5 @@
-# 1. Get the image from Docker
+# What to get
+ 1. Get the image from Docker
 sudo docker pull fluxcapacitor/pipeline
 2. See if local docker do contain the image
 sudo docker images
