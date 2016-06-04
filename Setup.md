@@ -1,3 +1,9 @@
+mkdir -p ~/.ssh
+wget http://advancedspark.com/keys/pipeline-training-gce.pem ~/.ssh
+chmod 600 ~/.ssh/pipeline-training-gce.pem
+ssh -i ~/.ssh/pipeline-training-gce.pem pipeline-training@<your-cloud-instance-public-ip>
+
+
 ***
 # What to get
  1. Get the image from Docker
