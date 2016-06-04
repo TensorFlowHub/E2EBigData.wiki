@@ -1,10 +1,16 @@
-****sudo docker pull fluxcapacitor/pipeline****
+1) Get the image from Docker
+sudo docker pull fluxcapacitor/pipeline
+2) See if local docker do contain the image
 sudo docker images
-sudo docker run -it --privileged --name pipeline --net=host -m 48g fluxcapacitor/pipeline bash
+3)run the services
+ sudo docker run -it --privileged --name pipeline --net=host -m 48g fluxcapacitor/pipeline bash
+4) Starting services.
 cd $PIPELINE_HOME && git pull && source $CONFIG_HOME/bash/pipeline.bashrc && $SCRIPTS_HOME/setup/RUNME_ONCE_LARGE.sh
-****************
 
+Upon starting the services,  check the services are up and running. 
+5) Check Kafka
 kafka-topics --zookeeper 127.0.0.1:2181 --list
+6) Spark
 spark-submit --class org.apache.spark.examples.SparkPi --master spark://127.0.0.1:7077 $SPARK_EXAMPLES_JAR 10 
 rest-submit-sparkpi-job.sh
 pipeline-spark-shell.sh
