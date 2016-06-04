@@ -1,6 +1,6 @@
 1. Get the image from Docker
 sudo docker pull fluxcapacitor/pipeline
-1. 2) See if local docker do contain the image
+2. See if local docker do contain the image
 sudo docker images
 3)run the services
  sudo docker run -it --privileged --name pipeline --net=host -m 48g fluxcapacitor/pipeline bash
