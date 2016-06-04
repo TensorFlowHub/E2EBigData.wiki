@@ -31,7 +31,7 @@ spark-submit --class org.apache.spark.examples.SparkPi --master spark://127.0.0.
 23. spark-sql --executor-memory=2GB
     spark-sql> select movies_hive_friendly.id, movies_hive_friendly.title, avg(ratings_hive_friendly.rating) as avg_rating from movies_hive_friendly, ratings_hive_friendly where movies_hive_friendly.id = ratings_hive_friendly.itemId group by movies_hive_friendly.id, movies_hive_friendly.title order by avg_rating desc limit 10;
 
-In case of restart
+  In case of restart
 24. 
 Start the Docker Container
 sudo docker start pipeline
