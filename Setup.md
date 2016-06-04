@@ -7,7 +7,7 @@ sudo docker images
 4. Starting services.
 cd $PIPELINE_HOME && git pull && source $CONFIG_HOME/bash/pipeline.bashrc && $SCRIPTS_HOME/setup/RUNME_ONCE_LARGE.sh
 
-Upon starting the services,  check the services are up and running. 
+  Upon starting the services,  check the services are up and running. 
 5. Check Kafka
 kafka-topics --zookeeper 127.0.0.1:2181 --list
 6. Spark
