@@ -2,9 +2,9 @@
 sudo docker pull fluxcapacitor/pipeline
 2. See if local docker do contain the image
 sudo docker images
-3)run the services
+3. run the services
  sudo docker run -it --privileged --name pipeline --net=host -m 48g fluxcapacitor/pipeline bash
-4) Starting services.
+4. Starting services.
 cd $PIPELINE_HOME && git pull && source $CONFIG_HOME/bash/pipeline.bashrc && $SCRIPTS_HOME/setup/RUNME_ONCE_LARGE.sh
 
 Upon starting the services,  check the services are up and running. 
