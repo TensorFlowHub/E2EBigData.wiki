@@ -50,7 +50,7 @@ sudo docker attach pipeline
 Restart the Core Services
 27. cd $PIPELINE_HOME && start-core-services-large.sh
 
-
+***
 # How to visualize? 
 
 28. http://<ip>:6042/topics
