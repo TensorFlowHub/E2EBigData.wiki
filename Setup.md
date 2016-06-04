@@ -5,9 +5,12 @@ sudo docker pull fluxcapacitor/pipeline
 sudo docker images
 3. run the services
  sudo docker run -it --privileged --name pipeline --net=host -m 48g fluxcapacitor/pipeline bash
+
+# How to start
 4. Starting services.
 cd $PIPELINE_HOME && git pull && source $CONFIG_HOME/bash/pipeline.bashrc && $SCRIPTS_HOME/setup/RUNME_ONCE_LARGE.sh
 
+# Check point
   Upon starting the services,  check the services are up and running. 
 5. Check Kafka
 kafka-topics --zookeeper 127.0.0.1:2181 --list
@@ -32,7 +35,8 @@ spark-submit --class org.apache.spark.examples.SparkPi --master spark://127.0.0.
 23. spark-sql --executor-memory=2GB
     spark-sql> select movies_hive_friendly.id, movies_hive_friendly.title, avg(ratings_hive_friendly.rating) as avg_rating from movies_hive_friendly, ratings_hive_friendly where movies_hive_friendly.id = ratings_hive_friendly.itemId group by movies_hive_friendly.id, movies_hive_friendly.title order by avg_rating desc limit 10;
 
-  In case of restart
+# If server restarted ?
+
 24. 
 Start the Docker Container
 sudo docker start pipeline
@@ -43,7 +47,7 @@ Restart the Core Services
 27. cd $PIPELINE_HOME && start-core-services-large.sh
 
 
-How to visualize: 
+# How to visualize? 
 
 28. http://<ip>:6042/topics
 Apache2 HTTP Server - HOME PAGE - ALWAYS START HERE IF LOST
